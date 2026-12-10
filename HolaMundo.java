@@ -8,6 +8,7 @@
         System.out.println("Hola" + args[0] + " " +
                 "Tu color favorito es" + args [1]);
 	System.out.println ("Este es un cambio previo a la prueba de carga en Git");
+	System.out.println ("Este es un ejemplo editando   el archivo");
                 
               
     }
