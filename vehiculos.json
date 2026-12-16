@@ -1,0 +1,42 @@
+[
+    {
+        "placa": "PBA-1234",
+        "marca": "Toyota",
+        "modelo": "Hilux",
+        "anio": 2024,
+        "color": "Blanco",
+        "cedulaCliente": "0700000001"
+    },
+    {
+        "placa": "GBA-5678",
+        "marca": "Chevrolet",
+        "modelo": "D-Max",
+        "anio": 2023,
+        "color": "Gris",
+        "cedulaCliente": "0700000002"
+    },
+    {
+        "placa": "OBA-9012",
+        "marca": "Kia",
+        "modelo": "Sportage",
+        "anio": 2022,
+        "color": "Negro",
+        "cedulaCliente": "0700000001"
+    },
+    {
+        "placa": "PBC-3456",
+        "marca": "Hyundai",
+        "modelo": "Tucson",
+        "anio": 2025,
+        "color": "Azul",
+        "cedulaCliente": "0700000004"
+    },
+    {
+        "placa": "GBC-7890",
+        "marca": "Nissan",
+        "modelo": "Frontier",
+        "anio": 2024,
+        "color": "Rojo",
+        "cedulaCliente": "0700000005"
+    }
+]

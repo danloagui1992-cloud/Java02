@@ -1,0 +1,5 @@
+0700000001,Daniel,Aguilar,0900000001,daniel@example.com
+0700000002,Carlos,Lopez,0900000002,carlos@example.com
+0700000003,Maria,Torres,0900000003,maria@example.com
+0700000004,Andres,Mendoza,0900000004,andres@example.com
+0700000005,Ana,Castro,0900000005,ana@example.com
