@@ -2,7 +2,7 @@ package dag.presentacion;
 
 import dag.dominio.Cliente;
 import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
+import java.awt.BorderLayout;
 import java.util.List;
 
 public class ClienteVentana{
@@ -11,15 +11,15 @@ public class ClienteVentana{
 
     private String titulo;
     private int ancho;
-    private int largo;
+    private int alto;
 
     // Constructor
 
-    public ClienteVentana(String titulo, int ancho, int largo){
+    public ClienteVentana(String titulo, int ancho, int alto){
 
         this.titulo = titulo;
         this.ancho = ancho;
-        this.largo = largo;
+        this.alto = alto;
     }
 
     // Métodos
@@ -35,41 +35,43 @@ public class ClienteVentana{
 
         JFrame ventana = new JFrame(titulo);
 
-        // Configuración de la geometría
-
-        ventana.setSize(ancho, largo);
+        ventana.setSize(ancho, alto);
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventana.setLocationRelativeTo(null);
 
-        // Configurar las columnas para la tabla
+        // Crear la tabla y el formulario
 
-        String[] columnas = {
-            "Cedula", "Nombre", "Apellido", "Telefono", "Email"
-        };
+        ClienteTabla tabla = new ClienteTabla(lista);
+        ClienteFormulario formulario = new ClienteFormulario();
 
-        // Configurar el modelo de datos para la tabla
+        // Configuración del lienzo de la ventana
 
-        DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+        JPanel panelIzquierdo = new JPanel(new BorderLayout());
+        panelIzquierdo.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        panelIzquierdo.add(formulario.getPanel(), BorderLayout.NORTH);
 
-        for(Cliente cliente : lista){
+        // Agregar los componentes a la ventana
 
-            Object[] fila = {
-                cliente.getCedula(),
-                cliente.getNombre(),
-                cliente.getApellido(),
-                cliente.getTelefono(),
-                cliente.getEmail()
-            };
+        ventana.add(panelIzquierdo, BorderLayout.WEST);
+        ventana.add(tabla.getPanel(), BorderLayout.CENTER);
 
-            modelo.addRow(fila);
-        }
+        // Configurar el evento de selección de la tabla
 
-        // Agregar la tabla a la ventana
+        tabla.getTabla().getSelectionModel().addListSelectionListener(
 
-        JTable tabla = new JTable(modelo);
-        JScrollPane panel = new JScrollPane(tabla);
+            e -> {
 
-        ventana.add(panel);
+                if(!e.getValueIsAdjusting()){
+
+                    Cliente cliente = tabla.getClienteSeleccionado();
+
+                    if(cliente != null){
+                        formulario.cargarDatos(cliente);
+                    }
+                }
+            }
+        );
+
         ventana.setVisible(true);
     }
 }

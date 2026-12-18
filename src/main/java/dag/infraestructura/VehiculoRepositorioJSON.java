@@ -12,7 +12,7 @@ import com.google.gson.JsonParser;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
-public class VehiculoRepositorioJSON{
+public class VehiculoRepositorioJSON implements VehiculoRepositorio{
 
     // Atributos
     private String nombreArchivo;
@@ -23,6 +23,7 @@ public class VehiculoRepositorioJSON{
     }
 
     // Métodos
+    @Override
     public List<Vehiculo> getAll(){
 
         List<Vehiculo> lista = new ArrayList<>();

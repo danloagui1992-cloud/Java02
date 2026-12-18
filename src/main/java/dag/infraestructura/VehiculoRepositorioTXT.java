@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class VehiculoRepositorioTXT{
+public class VehiculoRepositorioTXT implements VehiculoRepositorio{
 
     // Atributos
     private String nombreArchivo;
@@ -17,6 +17,7 @@ public class VehiculoRepositorioTXT{
     }
 
     // Métodos
+    @Override
     public List<Vehiculo> getAll(){
 
         List<Vehiculo> lista = new ArrayList<>();

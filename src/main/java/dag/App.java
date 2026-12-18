@@ -2,90 +2,48 @@ package dag;
 
 import dag.dominio.Cliente;
 import dag.dominio.Vehiculo;
+import dag.dominio.Configuracion;
 
-import dag.infraestructura.ClienteRepositorioTXT;
-import dag.infraestructura.ClienteRepositorioJSON;
-import dag.infraestructura.VehiculoRepositorioTXT;
-import dag.infraestructura.VehiculoRepositorioJSON;
+import dag.infraestructura.ClienteRepositorio;
+import dag.infraestructura.VehiculoRepositorio;
+
+import dag.aplicacion.ClienteRepositorioFactory;
+import dag.aplicacion.VehiculoRepositorioFactory;
 
 import dag.presentacion.ClienteVentana;
 import dag.presentacion.VehiculoVentana;
 
 import java.util.List;
-import java.util.ArrayList;
 
-public class App {
+public class App{
 
     public static void main(String[] args){
 
-        String nombreArchivo = args[0];
+        Configuracion config = new Configuracion();
 
-        // Obtener el formato del archivo
-
-        int largoArchivo = nombreArchivo.length();
-        int posicion = nombreArchivo.lastIndexOf(".");
-
-        String formato = nombreArchivo.substring(posicion + 1, largoArchivo).toUpperCase();
-
-        // Obtener el nombre de la entidad
-
-        String entidad = nombreArchivo.substring(0, posicion).toUpperCase();
-
-        switch(entidad){
+        switch(config.getEntidad()){
 
             case "CLIENTES" -> {
 
-                List<Cliente> lista = new ArrayList<>();
+                ClienteRepositorio repo = ClienteRepositorioFactory.get(
+                    config.getTipoArchivo(), config.getNombreArchivo());
 
-                switch(formato){
+                List<Cliente> lista = repo.getAll();
 
-                    case "TXT" -> {
+                ClienteVentana ventana = new ClienteVentana("Lista de Clientes", 1200, 600);
 
-                        ClienteRepositorioTXT repo = new ClienteRepositorioTXT(nombreArchivo);
-                        lista = repo.getAll();
-                    }
-
-                    case "JSON" -> {
-
-                        ClienteRepositorioJSON repo = new ClienteRepositorioJSON(nombreArchivo);
-                        lista = repo.getAll();
-                    }
-
-                    default -> {
-
-                        throw new RuntimeException("El tipo de archivo no está contemplado");
-                    }
-                }
-
-                ClienteVentana ventana = new ClienteVentana("Lista de Clientes", 1000, 400);
                 ventana.show(lista);
             }
 
             case "VEHICULOS" -> {
 
-                List<Vehiculo> lista = new ArrayList<>();
+                VehiculoRepositorio repo = VehiculoRepositorioFactory.get(
+                    config.getTipoArchivo(), config.getNombreArchivo());
 
-                switch(formato){
+                List<Vehiculo> lista = repo.getAll();
 
-                    case "TXT" -> {
+                VehiculoVentana ventana = new VehiculoVentana("Lista de Vehículos", 1200, 600);
 
-                        VehiculoRepositorioTXT repo = new VehiculoRepositorioTXT(nombreArchivo);
-                        lista = repo.getAll();
-                    }
-
-                    case "JSON" -> {
-
-                        VehiculoRepositorioJSON repo = new VehiculoRepositorioJSON(nombreArchivo);
-                        lista = repo.getAll();
-                    }
-
-                    default -> {
-
-                        throw new RuntimeException("El tipo de archivo no está contemplado");
-                    }
-                }
-
-                VehiculoVentana ventana = new VehiculoVentana("Lista de Vehículos", 1000, 400);
                 ventana.show(lista);
             }
 

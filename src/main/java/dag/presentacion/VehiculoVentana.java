@@ -2,7 +2,7 @@ package dag.presentacion;
 
 import dag.dominio.Vehiculo;
 import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
+import java.awt.BorderLayout;
 import java.util.List;
 
 public class VehiculoVentana{
@@ -11,15 +11,15 @@ public class VehiculoVentana{
 
     private String titulo;
     private int ancho;
-    private int largo;
+    private int alto;
 
     // Constructor
 
-    public VehiculoVentana(String titulo, int ancho, int largo){
+    public VehiculoVentana(String titulo, int ancho, int alto){
 
         this.titulo = titulo;
         this.ancho = ancho;
-        this.largo = largo;
+        this.alto = alto;
     }
 
     // Métodos
@@ -35,43 +35,43 @@ public class VehiculoVentana{
 
         JFrame ventana = new JFrame(titulo);
 
-        // Configuración de la geometría
-
-        ventana.setSize(ancho, largo);
+        ventana.setSize(ancho, alto);
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventana.setLocationRelativeTo(null);
 
-        // Configuración de las columnas
+        // Crear la tabla y el formulario
 
-        String[] columnas = {
-            "Placa", "Marca", "Modelo", "Año",
-            "Color", "Cédula Cliente"
-        };
+        VehiculoTabla tabla = new VehiculoTabla(lista);
+        VehiculoFormulario formulario = new VehiculoFormulario();
 
-        // Configuración del modelo de datos
+        // Configuración del lienzo de la ventana
 
-        DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+        JPanel panelIzquierdo = new JPanel(new BorderLayout());
+        panelIzquierdo.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        panelIzquierdo.add(formulario.getPanel(), BorderLayout.NORTH);
 
-        for(Vehiculo vehiculo : lista){
+        // Agregar los componentes a la ventana
 
-            Object[] fila = {
-                vehiculo.getPlaca(),
-                vehiculo.getMarca(),
-                vehiculo.getModelo(),
-                vehiculo.getAnio(),
-                vehiculo.getColor(),
-                vehiculo.getCedulaCliente()
-            };
+        ventana.add(panelIzquierdo, BorderLayout.WEST);
+        ventana.add(tabla.getPanel(), BorderLayout.CENTER);
 
-            modelo.addRow(fila);
-        }
+        // Configurar el evento de selección de la tabla
 
-        // Agregar la tabla a la ventana
+        tabla.getTabla().getSelectionModel().addListSelectionListener(
 
-        JTable tabla = new JTable(modelo);
-        JScrollPane panel = new JScrollPane(tabla);
+            e -> {
 
-        ventana.add(panel);
+                if(!e.getValueIsAdjusting()){
+
+                    Vehiculo vehiculo = tabla.getVehiculoSeleccionado();
+
+                    if(vehiculo != null){
+                        formulario.cargarDatos(vehiculo);
+                    }
+                }
+            }
+        );
+
         ventana.setVisible(true);
     }
 }
