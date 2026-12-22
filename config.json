@@ -1,7 +1,10 @@
 {
     "entidad": "CLIENTES",
+    "tipoEntrada": "DB",
     "nombreArchivo": "clientes.txt",
-    "tipoArchivo": "TXT",
     "tipoSalida": "VENTANA",
-    "plantillaHTML": ""
+    "plantillaHTML": "",
+    "DBUrl": "jdbc:mysql://localhost:3309/gestiongpsdb",
+    "DBUser": "admin",
+    "DBPassword": "admin"
 }

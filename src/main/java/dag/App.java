@@ -25,8 +25,7 @@ public class App{
 
             case "CLIENTES" -> {
 
-                ClienteRepositorio repo = ClienteRepositorioFactory.get(
-                    config.getTipoArchivo(), config.getNombreArchivo());
+                ClienteRepositorio repo = ClienteRepositorioFactory.get(config);
 
                 List<Cliente> lista = repo.getAll();
 
@@ -37,8 +36,7 @@ public class App{
 
             case "VEHICULOS" -> {
 
-                VehiculoRepositorio repo = VehiculoRepositorioFactory.get(
-                    config.getTipoArchivo(), config.getNombreArchivo());
+                VehiculoRepositorio repo = VehiculoRepositorioFactory.get(config);
 
                 List<Vehiculo> lista = repo.getAll();
 

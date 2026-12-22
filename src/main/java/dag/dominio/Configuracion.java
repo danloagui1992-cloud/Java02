@@ -16,9 +16,12 @@ public class Configuracion{
 
     private String entidad;
     private String nombreArchivo;
-    private String tipoArchivo;
+    private String tipoEntrada;
     private String tipoSalida;
     private String plantillaHTML;
+    private String DBUrl;
+    private String DBUser;
+    private String DBPassword;
 
     // Constructor
 
@@ -33,9 +36,12 @@ public class Configuracion{
 
             this.entidad = fila.get("entidad").getAsString();
             this.nombreArchivo = fila.get("nombreArchivo").getAsString();
-            this.tipoArchivo = fila.get("tipoArchivo").getAsString();
+            this.tipoEntrada = fila.get("tipoEntrada").getAsString();
             this.tipoSalida = fila.get("tipoSalida").getAsString();
             this.plantillaHTML = fila.get("plantillaHTML").getAsString();
+            this.DBUrl = fila.get("DBUrl").getAsString();
+            this.DBUser = fila.get("DBUser").getAsString();
+            this.DBPassword = fila.get("DBPassword").getAsString();
         }
 
         catch(Exception e){
@@ -56,8 +62,8 @@ public class Configuracion{
         return nombreArchivo;
     }
 
-    public String getTipoArchivo(){
-        return tipoArchivo;
+    public String getTipoEntrada(){
+        return tipoEntrada;
     }
 
     public String getTipoSalida(){
@@ -66,5 +72,16 @@ public class Configuracion{
 
     public String getPlantillaHTML(){
         return plantillaHTML;
+    }
+    public String getDBUrl(){
+        return DBUrl;
+    }
+
+    public String getDBUser(){
+        return DBUser;
+    }
+
+    public String getDBPass(){
+        return DBPassword;
     }
 }
