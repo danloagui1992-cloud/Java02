@@ -30,3 +30,19 @@ INSERT INTO vehiculo (placa, marca, modelo, anio, color, cedulaCliente) VALUES (
 INSERT INTO vehiculo (placa, marca, modelo, anio, color, cedulaCliente) VALUES ('PBC-3456', 'Hyundai', 'Tucson', 2025, 'Azul', '0700000004');
 INSERT INTO vehiculo (placa, marca, modelo, anio, color, cedulaCliente) VALUES ('GBC-7890', 'Nissan', 'Frontier', 2024, 'Rojo', '0700000005');
 
+
+USE gestiongpsdb;
+
+CREATE TABLE IF NOT EXISTS equipogps (
+    imei VARCHAR(15) PRIMARY KEY,
+    marca VARCHAR(50) NOT NULL,
+    modelo VARCHAR(50) NOT NULL,
+    precio DECIMAL(10,2) NOT NULL,
+    estado VARCHAR(30) NOT NULL
+);
+
+INSERT IGNORE INTO equipogps (imei, marca, modelo, precio, estado) VALUES ('860000000000001', 'Queclink', 'GV300', 95.00, 'Disponible');
+INSERT IGNORE INTO equipogps (imei, marca, modelo, precio, estado) VALUES ('860000000000002', 'Teltonika', 'FMB920', 85.50, 'Disponible');
+INSERT IGNORE INTO equipogps (imei, marca, modelo, precio, estado) VALUES ('860000000000003', 'Ruptela', 'Trace5', 120.00, 'Instalado');
+INSERT IGNORE INTO equipogps (imei, marca, modelo, precio, estado) VALUES ('860000000000004', 'Queclink', 'GV55', 79.99, 'Disponible');
+INSERT IGNORE INTO equipogps (imei, marca, modelo, precio, estado) VALUES ('860000000000005', 'Teltonika', 'FMC130', 110.00, 'Inactivo');

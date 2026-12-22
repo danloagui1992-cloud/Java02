@@ -1,7 +1,7 @@
 {
-    "entidad": "CLIENTES",
+    "entidad": "EQUIPOSGPS",
     "tipoEntrada": "DB",
-    "nombreArchivo": "clientes.txt",
+    "nombreArchivo": "equiposgps.txt",
     "tipoSalida": "VENTANA",
     "plantillaHTML": "",
     "DBUrl": "jdbc:mysql://localhost:3309/gestiongpsdb",

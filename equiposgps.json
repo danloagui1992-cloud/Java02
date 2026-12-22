@@ -1,0 +1,37 @@
+[
+    {
+        "imei": "860000000000001",
+        "marca": "Queclink",
+        "modelo": "GV300",
+        "precio": "95.00",
+        "estado": "Disponible"
+    },
+    {
+        "imei": "860000000000002",
+        "marca": "Teltonika",
+        "modelo": "FMB920",
+        "precio": "85.50",
+        "estado": "Disponible"
+    },
+    {
+        "imei": "860000000000003",
+        "marca": "Ruptela",
+        "modelo": "Trace5",
+        "precio": "120.00",
+        "estado": "Instalado"
+    },
+    {
+        "imei": "860000000000004",
+        "marca": "Queclink",
+        "modelo": "GV55",
+        "precio": "79.99",
+        "estado": "Disponible"
+    },
+    {
+        "imei": "860000000000005",
+        "marca": "Teltonika",
+        "modelo": "FMC130",
+        "precio": "110.00",
+        "estado": "Inactivo"
+    }
+]

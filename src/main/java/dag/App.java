@@ -2,16 +2,20 @@ package dag;
 
 import dag.dominio.Cliente;
 import dag.dominio.Vehiculo;
+import dag.dominio.EquipoGPS;
 import dag.dominio.Configuracion;
 
 import dag.infraestructura.ClienteRepositorio;
 import dag.infraestructura.VehiculoRepositorio;
+import dag.infraestructura.EquipoGPSRepositorio;
 
 import dag.aplicacion.ClienteRepositorioFactory;
 import dag.aplicacion.VehiculoRepositorioFactory;
+import dag.aplicacion.EquipoGPSRepositorioFactory;
 
 import dag.presentacion.ClienteVentana;
 import dag.presentacion.VehiculoVentana;
+import dag.presentacion.EquipoGPSVentana;
 
 import java.util.List;
 
@@ -41,6 +45,17 @@ public class App{
                 List<Vehiculo> lista = repo.getAll();
 
                 VehiculoVentana ventana = new VehiculoVentana("Lista de Vehículos", 1200, 600);
+
+                ventana.show(lista);
+            }
+
+            case "EQUIPOSGPS" -> {
+
+                EquipoGPSRepositorio repo = EquipoGPSRepositorioFactory.get(config);
+
+                List<EquipoGPS> lista = repo.getAll();
+
+                EquipoGPSVentana ventana = new EquipoGPSVentana("Lista de Equipos GPS", 1200, 600);
 
                 ventana.show(lista);
             }
