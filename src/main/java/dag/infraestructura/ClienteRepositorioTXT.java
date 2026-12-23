@@ -51,4 +51,12 @@ public class ClienteRepositorioTXT implements ClienteRepositorio{
             throw new RuntimeException(mensaje, e);
         }
     }
+
+    @Override
+    public boolean grabar(Cliente cliente){
+
+        // TODO: Falta programar la grabación en el archivo TXT
+
+        return false;
+    }
 }

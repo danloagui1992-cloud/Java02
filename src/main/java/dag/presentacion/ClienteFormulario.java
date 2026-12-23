@@ -18,6 +18,9 @@ public class ClienteFormulario{
     private JTextField txtTelefono = new JTextField(12);
     private JTextField txtEmail = new JTextField(12);
 
+    private JButton btnGrabar;
+    private JButton btnBorrar;
+
     // Constructor
 
     public ClienteFormulario(){
@@ -30,8 +33,8 @@ public class ClienteFormulario{
 
         // Crear los botones del formulario
 
-        JButton btnGrabar = new JButton("Grabar");
-        JButton btnBorrar = new JButton("Borrar");
+        this.btnGrabar = new JButton("Grabar");
+        this.btnBorrar = new JButton("Borrar");
 
         // Crear y configurar el panel
 
@@ -71,5 +74,24 @@ public class ClienteFormulario{
         this.txtApellido.setText(cliente.getApellido());
         this.txtTelefono.setText(cliente.getTelefono());
         this.txtEmail.setText(cliente.getEmail());
+    }
+
+    public JButton getBotonGrabar(){
+        return this.btnGrabar;
+    }
+
+    // Método para leer los campos del formulario
+
+    public Cliente leerDatos(){
+
+        Cliente cliente = new Cliente(
+            this.txtCedula.getText(),
+            this.txtNombre.getText(),
+            this.txtApellido.getText(),
+            this.txtTelefono.getText(),
+            this.txtEmail.getText()
+        );
+
+        return cliente;
     }
 }

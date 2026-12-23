@@ -2,6 +2,7 @@
 
 Java 17, Maven, Swing, Gson y MySQL 8.0. Entidades Cliente, Vehiculo y EquipoGPS.
 Lectura de registros desde TXT, JSON o base de datos mediante JDBC.
+Grabación de registros nuevos en MySQL mediante PreparedStatement, con validación de identificadores duplicados.
 
 ## Iniciar MySQL
 
@@ -70,16 +71,49 @@ nombreArchivo no se utiliza.
 | CLIENTES | DB | No se utiliza |
 | VEHICULOS | DB | No se utiliza |
 | EQUIPOSGPS | DB | No se utiliza |
-| CLIENTES | TXT | clientes.txt |
-| CLIENTES | JSON | clientes.json |
-| VEHICULOS | TXT | vehiculos.txt |
-| VEHICULOS | JSON | vehiculos.json |
-| EQUIPOSGPS | TXT | equiposgps.txt |
-| EQUIPOSGPS | JSON | equiposgps.json |
+| CLIENTES | TXT | datos/clientes.txt |
+| CLIENTES | JSON | datos/clientes.json |
+| VEHICULOS | TXT | datos/vehiculos.txt |
+| VEHICULOS | JSON | datos/vehiculos.json |
+| EQUIPOSGPS | TXT | datos/equiposgps.txt |
+| EQUIPOSGPS | JSON | datos/equiposgps.json |
 
 Mantener DBUrl, DBUser, DBPassword, tipoSalida y plantillaHTML en config.json.
 Las factories reciben el objeto Configuracion y seleccionan el repositorio.
-Los botones Grabar y Borrar todavía no tienen funcionalidad.
+El botón Grabar inserta clientes, vehículos y equipos GPS en modo DB.
+El identificador (cédula, placa o IMEI) debe ser nuevo. Para vehículos,
+la cédula del cliente debe existir en la tabla cliente.
+Tras grabar, la tabla se actualiza y se muestra un mensaje.
+El botón Borrar y la grabación TXT/JSON quedan pendientes. Los repositorios TXT
+y JSON devuelven false al intentar grabar para no indicar un éxito inexistente.
+
+## Respaldo de la base de datos actual
+
+Con Docker Desktop iniciado y el contenedor en ejecución, desde la raíz:
+
+    cd datos/docker
+    docker compose -p gestiongps ps
+    docker exec -it gestiongps-mysql-1 bash
+
+Dentro del contenedor:
+
+    mysqldump -u root -p gestiongpsdb > /respaldogestiongpsdb.sql
+
+Ingresar la contraseña local de root cuando se solicite. Si el comando termina
+sin errores, comprobar con:
+
+    ls -lh /respaldogestiongpsdb.sql
+    exit
+
+Desde Git Bash, en datos/docker:
+
+    docker cp gestiongps-mysql-1:/respaldogestiongpsdb.sql .
+    ls -lh respaldogestiongpsdb.sql
+
+El archivo init.sql incluido es un script inicial con registros de ejemplo,
+no un respaldo de los datos actuales. El respaldo se genera desde MySQL
+en el equipo donde se ejecuta el contenedor.
+No importar init.sql sobre una base existente ni borrar el volumen.
 
 ## Detener MySQL sin borrar registros
 

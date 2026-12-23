@@ -7,4 +7,5 @@ public interface VehiculoRepositorio{
 
     public List<Vehiculo> getAll();
 
+    public boolean grabar(Vehiculo vehiculo);
 }

@@ -58,4 +58,12 @@ public class ClienteRepositorioJSON implements ClienteRepositorio{
             throw new RuntimeException(mensaje, e);
         }
     }
+
+    @Override
+    public boolean grabar(Cliente cliente){
+
+        // TODO: Falta programar la grabación en el archivo JSON
+
+        return false;
+    }
 }

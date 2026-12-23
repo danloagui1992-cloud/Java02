@@ -19,6 +19,9 @@ public class VehiculoFormulario{
     private JTextField txtColor = new JTextField(12);
     private JTextField txtCedulaCliente = new JTextField(12);
 
+    private JButton btnGrabar;
+    private JButton btnBorrar;
+
     // Constructor
 
     public VehiculoFormulario(){
@@ -32,8 +35,8 @@ public class VehiculoFormulario{
 
         // Crear los botones del formulario
 
-        JButton btnGrabar = new JButton("Grabar");
-        JButton btnBorrar = new JButton("Borrar");
+        this.btnGrabar = new JButton("Grabar");
+        this.btnBorrar = new JButton("Borrar");
 
         // Crear y configurar el panel
 
@@ -77,5 +80,25 @@ public class VehiculoFormulario{
         this.txtAnio.setText(String.valueOf(vehiculo.getAnio()));
         this.txtColor.setText(vehiculo.getColor());
         this.txtCedulaCliente.setText(vehiculo.getCedulaCliente());
+    }
+
+    public JButton getBotonGrabar(){
+        return this.btnGrabar;
+    }
+
+    // Método para leer los campos del formulario
+
+    public Vehiculo leerDatos(){
+
+        Vehiculo vehiculo = new Vehiculo(
+            this.txtPlaca.getText(),
+            this.txtMarca.getText(),
+            this.txtModelo.getText(),
+            this.txtAnio.getText(),
+            this.txtColor.getText(),
+            this.txtCedulaCliente.getText()
+        );
+
+        return vehiculo;
     }
 }

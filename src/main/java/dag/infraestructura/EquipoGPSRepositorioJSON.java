@@ -59,4 +59,12 @@ public class EquipoGPSRepositorioJSON implements EquipoGPSRepositorio{
             throw new RuntimeException(mensaje, e);
         }
     }
+
+    @Override
+    public boolean grabar(EquipoGPS equipoGPS){
+
+        // TODO: Falta programar la grabación en el archivo JSON
+
+        return false;
+    }
 }

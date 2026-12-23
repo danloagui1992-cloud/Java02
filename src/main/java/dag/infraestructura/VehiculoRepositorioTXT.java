@@ -52,4 +52,12 @@ public class VehiculoRepositorioTXT implements VehiculoRepositorio{
             throw new RuntimeException(mensaje, e);
         }
     }
+
+    @Override
+    public boolean grabar(Vehiculo vehiculo){
+
+        // TODO: Falta programar la grabación en el archivo TXT
+
+        return false;
+    }
 }

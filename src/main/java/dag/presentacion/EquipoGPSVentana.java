@@ -1,6 +1,7 @@
 package dag.presentacion;
 
 import dag.dominio.EquipoGPS;
+import dag.infraestructura.EquipoGPSRepositorio;
 import javax.swing.*;
 import java.awt.BorderLayout;
 import java.util.List;
@@ -9,14 +10,16 @@ public class EquipoGPSVentana{
 
     // Atributos
 
+    private EquipoGPSRepositorio repo;
     private String titulo;
     private int ancho;
     private int alto;
 
     // Constructor
 
-    public EquipoGPSVentana(String titulo, int ancho, int alto){
+    public EquipoGPSVentana(EquipoGPSRepositorio repo, String titulo, int ancho, int alto){
 
+        this.repo = repo;
         this.titulo = titulo;
         this.ancho = ancho;
         this.alto = alto;
@@ -68,6 +71,34 @@ public class EquipoGPSVentana{
                     if(equipoGPS != null){
                         formulario.cargarDatos(equipoGPS);
                     }
+                }
+            }
+        );
+
+        // Configurar el evento click del botón guardar
+
+        formulario.getBotonGrabar().addActionListener(
+
+            e -> {
+
+                try{
+
+                    EquipoGPS equipoGPS = formulario.leerDatos();
+
+                    if(this.repo.grabar(equipoGPS)){
+
+                        tabla.cargarDatos(this.repo.getAll());
+
+                        JOptionPane.showMessageDialog(ventana, "Equipo GPS: registro grabado con éxito.");
+                    }
+                    else{
+
+                        JOptionPane.showMessageDialog(ventana, "La grabación en este tipo de repositorio todavía no está implementada.");
+                    }
+                }
+                catch(Exception ex){
+
+                    JOptionPane.showMessageDialog(ventana, ex.getMessage());
                 }
             }
         );

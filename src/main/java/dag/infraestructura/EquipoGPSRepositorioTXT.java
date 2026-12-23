@@ -51,4 +51,12 @@ public class EquipoGPSRepositorioTXT implements EquipoGPSRepositorio{
             throw new RuntimeException(mensaje, e);
         }
     }
+
+    @Override
+    public boolean grabar(EquipoGPS equipoGPS){
+
+        // TODO: Falta programar la grabación en el archivo TXT
+
+        return false;
+    }
 }

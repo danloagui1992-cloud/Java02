@@ -16,6 +16,9 @@ public class EquipoGPSRepositorioDB implements EquipoGPSRepositorio{
 
     private String sqlConsulta = "SELECT imei, marca, modelo, precio, estado FROM equipogps;";
 
+    private String sqlConsultaPorCodigo = "SELECT 1 FROM equipogps WHERE imei = ?;";
+    private String sqlInsert = "INSERT INTO equipogps (imei, marca, modelo, precio, estado) VALUES (?, ?, ?, ?, ?);";
+
     // Constructor
 
     public EquipoGPSRepositorioDB(Configuracion config){
@@ -63,6 +66,66 @@ public class EquipoGPSRepositorioDB implements EquipoGPSRepositorio{
 
             String mensaje = "Error al leer base de datos: " + e.getMessage();
 
+            throw new RuntimeException(mensaje, e);
+        }
+    }
+
+    // Consulta si existe el identificador en la base de datos
+
+    private boolean existe(String imei){
+
+        try{
+
+            Connection conn = DriverManager.getConnection(DBUrl, DBUser, DBPassword);
+            PreparedStatement stm = conn.prepareStatement(sqlConsultaPorCodigo);
+            stm.setString(1, imei);
+            ResultSet res = stm.executeQuery();
+
+            boolean resultado = res.next();
+
+            res.close();
+            stm.close();
+            conn.close();
+
+            return resultado;
+        }
+        catch(Exception e){
+
+            String mensaje = "Error al consultar la base de datos: " + e.getMessage();
+            throw new RuntimeException(mensaje, e);
+        }
+    }
+
+    // Operación de insert
+
+    @Override
+    public boolean grabar(EquipoGPS equipoGPS){
+
+        if(existe(equipoGPS.getImei())){
+            throw new RuntimeException("Error: Ya existe el registro con el IMEI indicado.");
+        }
+
+        try{
+
+            Connection conn = DriverManager.getConnection(DBUrl, DBUser, DBPassword);
+            PreparedStatement stm = conn.prepareStatement(sqlInsert);
+
+            stm.setString(1, equipoGPS.getImei());
+            stm.setString(2, equipoGPS.getMarca());
+            stm.setString(3, equipoGPS.getModelo());
+            stm.setBigDecimal(4, equipoGPS.getPrecio());
+            stm.setString(5, equipoGPS.getEstado());
+
+            int noFilas = stm.executeUpdate();
+
+            stm.close();
+            conn.close();
+
+            return noFilas > 0;
+        }
+        catch(Exception e){
+
+            String mensaje = "Error al insertar en la base de datos: " + e.getMessage();
             throw new RuntimeException(mensaje, e);
         }
     }

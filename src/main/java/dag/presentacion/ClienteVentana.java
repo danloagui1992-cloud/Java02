@@ -1,6 +1,7 @@
 package dag.presentacion;
 
 import dag.dominio.Cliente;
+import dag.infraestructura.ClienteRepositorio;
 import javax.swing.*;
 import java.awt.BorderLayout;
 import java.util.List;
@@ -9,14 +10,16 @@ public class ClienteVentana{
 
     // Atributos
 
+    private ClienteRepositorio repo;
     private String titulo;
     private int ancho;
     private int alto;
 
     // Constructor
 
-    public ClienteVentana(String titulo, int ancho, int alto){
+    public ClienteVentana(ClienteRepositorio repo, String titulo, int ancho, int alto){
 
+        this.repo = repo;
         this.titulo = titulo;
         this.ancho = ancho;
         this.alto = alto;
@@ -68,6 +71,34 @@ public class ClienteVentana{
                     if(cliente != null){
                         formulario.cargarDatos(cliente);
                     }
+                }
+            }
+        );
+
+        // Configurar el evento click del botón guardar
+
+        formulario.getBotonGrabar().addActionListener(
+
+            e -> {
+
+                try{
+
+                    Cliente cliente = formulario.leerDatos();
+
+                    if(this.repo.grabar(cliente)){
+
+                        tabla.cargarDatos(this.repo.getAll());
+
+                        JOptionPane.showMessageDialog(ventana, "Cliente: registro grabado con éxito.");
+                    }
+                    else{
+
+                        JOptionPane.showMessageDialog(ventana, "La grabación en este tipo de repositorio todavía no está implementada.");
+                    }
+                }
+                catch(Exception ex){
+
+                    JOptionPane.showMessageDialog(ventana, ex.getMessage());
                 }
             }
         );

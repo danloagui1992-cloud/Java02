@@ -60,4 +60,12 @@ public class VehiculoRepositorioJSON implements VehiculoRepositorio{
             throw new RuntimeException(mensaje, e);
         }
     }
+
+    @Override
+    public boolean grabar(Vehiculo vehiculo){
+
+        // TODO: Falta programar la grabación en el archivo JSON
+
+        return false;
+    }
 }

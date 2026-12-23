@@ -1,6 +1,7 @@
 package dag.presentacion;
 
 import dag.dominio.Vehiculo;
+import dag.infraestructura.VehiculoRepositorio;
 import javax.swing.*;
 import java.awt.BorderLayout;
 import java.util.List;
@@ -9,14 +10,16 @@ public class VehiculoVentana{
 
     // Atributos
 
+    private VehiculoRepositorio repo;
     private String titulo;
     private int ancho;
     private int alto;
 
     // Constructor
 
-    public VehiculoVentana(String titulo, int ancho, int alto){
+    public VehiculoVentana(VehiculoRepositorio repo, String titulo, int ancho, int alto){
 
+        this.repo = repo;
         this.titulo = titulo;
         this.ancho = ancho;
         this.alto = alto;
@@ -68,6 +71,34 @@ public class VehiculoVentana{
                     if(vehiculo != null){
                         formulario.cargarDatos(vehiculo);
                     }
+                }
+            }
+        );
+
+        // Configurar el evento click del botón guardar
+
+        formulario.getBotonGrabar().addActionListener(
+
+            e -> {
+
+                try{
+
+                    Vehiculo vehiculo = formulario.leerDatos();
+
+                    if(this.repo.grabar(vehiculo)){
+
+                        tabla.cargarDatos(this.repo.getAll());
+
+                        JOptionPane.showMessageDialog(ventana, "Vehículo: registro grabado con éxito.");
+                    }
+                    else{
+
+                        JOptionPane.showMessageDialog(ventana, "La grabación en este tipo de repositorio todavía no está implementada.");
+                    }
+                }
+                catch(Exception ex){
+
+                    JOptionPane.showMessageDialog(ventana, ex.getMessage());
                 }
             }
         );

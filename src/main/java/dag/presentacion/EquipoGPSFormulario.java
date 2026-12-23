@@ -18,6 +18,9 @@ public class EquipoGPSFormulario{
     private JTextField txtPrecio = new JTextField(12);
     private JTextField txtEstado = new JTextField(12);
 
+    private JButton btnGrabar;
+    private JButton btnBorrar;
+
     // Constructor
 
     public EquipoGPSFormulario(){
@@ -30,8 +33,8 @@ public class EquipoGPSFormulario{
 
         // Crear los botones del formulario
 
-        JButton btnGrabar = new JButton("Grabar");
-        JButton btnBorrar = new JButton("Borrar");
+        this.btnGrabar = new JButton("Grabar");
+        this.btnBorrar = new JButton("Borrar");
 
         // Crear y configurar el panel
 
@@ -71,5 +74,24 @@ public class EquipoGPSFormulario{
         this.txtModelo.setText(equipoGPS.getModelo());
         this.txtPrecio.setText(String.valueOf(equipoGPS.getPrecio()));
         this.txtEstado.setText(equipoGPS.getEstado());
+    }
+
+    public JButton getBotonGrabar(){
+        return this.btnGrabar;
+    }
+
+    // Método para leer los campos del formulario
+
+    public EquipoGPS leerDatos(){
+
+        EquipoGPS equipoGPS = new EquipoGPS(
+            this.txtImei.getText(),
+            this.txtMarca.getText(),
+            this.txtModelo.getText(),
+            this.txtPrecio.getText(),
+            this.txtEstado.getText()
+        );
+
+        return equipoGPS;
     }
 }

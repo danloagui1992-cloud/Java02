@@ -7,4 +7,5 @@ public interface ClienteRepositorio{
 
     public List<Cliente> getAll();
 
+    public boolean grabar(Cliente cliente);
 }

@@ -7,4 +7,5 @@ public interface EquipoGPSRepositorio{
 
     public List<EquipoGPS> getAll();
 
+    public boolean grabar(EquipoGPS equipoGPS);
 }

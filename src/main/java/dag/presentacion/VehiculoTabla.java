@@ -75,4 +75,30 @@ public class VehiculoTabla{
 
         return lista.get(indice);
     }
+
+    // Método para cargar los datos de la tabla
+
+    public void cargarDatos(List<Vehiculo> lista){
+
+        this.tabla.clearSelection();
+        this.lista = lista;
+
+        DefaultTableModel modelo = (DefaultTableModel) this.tabla.getModel();
+
+        modelo.setRowCount(0);
+
+        for(Vehiculo vehiculo : lista){
+
+            Object[] fila = {
+                vehiculo.getPlaca(),
+                vehiculo.getMarca(),
+                vehiculo.getModelo(),
+                vehiculo.getAnio(),
+                vehiculo.getColor(),
+                vehiculo.getCedulaCliente()
+            };
+
+            modelo.addRow(fila);
+        }
+    }
 }

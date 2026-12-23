@@ -33,7 +33,7 @@ public class App{
 
                 List<Cliente> lista = repo.getAll();
 
-                ClienteVentana ventana = new ClienteVentana("Lista de Clientes", 1200, 600);
+                ClienteVentana ventana = new ClienteVentana(repo, "Lista de Clientes", 1200, 600);
 
                 ventana.show(lista);
             }
@@ -44,7 +44,7 @@ public class App{
 
                 List<Vehiculo> lista = repo.getAll();
 
-                VehiculoVentana ventana = new VehiculoVentana("Lista de Vehículos", 1200, 600);
+                VehiculoVentana ventana = new VehiculoVentana(repo, "Lista de Vehículos", 1200, 600);
 
                 ventana.show(lista);
             }
@@ -55,7 +55,7 @@ public class App{
 
                 List<EquipoGPS> lista = repo.getAll();
 
-                EquipoGPSVentana ventana = new EquipoGPSVentana("Lista de Equipos GPS", 1200, 600);
+                EquipoGPSVentana ventana = new EquipoGPSVentana(repo, "Lista de Equipos GPS", 1200, 600);
 
                 ventana.show(lista);
             }

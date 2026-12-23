@@ -73,4 +73,29 @@ public class EquipoGPSTabla{
 
         return lista.get(indice);
     }
+
+    // Método para cargar los datos de la tabla
+
+    public void cargarDatos(List<EquipoGPS> lista){
+
+        this.tabla.clearSelection();
+        this.lista = lista;
+
+        DefaultTableModel modelo = (DefaultTableModel) this.tabla.getModel();
+
+        modelo.setRowCount(0);
+
+        for(EquipoGPS equipoGPS : lista){
+
+            Object[] fila = {
+                equipoGPS.getImei(),
+                equipoGPS.getMarca(),
+                equipoGPS.getModelo(),
+                equipoGPS.getPrecio(),
+                equipoGPS.getEstado()
+            };
+
+            modelo.addRow(fila);
+        }
+    }
 }
